@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Dr. Majed Alnabulsi — Internal Medicine & Lifestyle Medicine</title>
+<meta name="description" content="Dr. Majed Alnabulsi is a double board-certified internal medicine and lifestyle medicine consultant based in Jeddah, Saudi Arabia. Health built on evidence, not fads." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  /* Halston-derived palette: warm greige primary, deep wine secondary */
+  --g-50:#f5f4f1; --g-100:#eceae5; --g-200:#dcdad3; --g-300:#c2c0b7;
+  --g-500:#99988f; --g-700:#4a4841; --g-800:#33322e; --g-900:#232220;
+  --wine:#583939; --wine-dark:#3f2929;
+  --display:'General Sans',Arial,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --pad:clamp(1.25rem,.95rem + 1.5vw,3rem);
+  --pad-lg:clamp(2rem,1.3rem + 3.5vw,6rem);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{font-family:var(--display);background:var(--g-100);color:var(--g-900);font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
+
+/* ---------- shared atoms ---------- */
+.label{display:inline-flex;align-items:center;gap:.55rem}
+.label-dot{width:.4rem;height:.4rem;border-radius:50%;background:var(--wine);flex:none}
+.label-text{font-family:var(--mono);font-size:.72rem;font-weight:400;text-transform:uppercase;letter-spacing:.08em}
+.dark .label-dot{background:var(--g-300)}
+.section{padding:var(--pad-lg) var(--pad)}
+.cover{width:100%;height:100%;object-fit:cover}
+.parallax-wrap{overflow:hidden;position:relative}
+.parallax-wrap img{height:115%;width:100%;object-fit:cover;will-change:transform}
+
+/* action button — mono, line under, arrow swap */
+.action-btn{display:inline-flex;align-items:center;gap:.75rem;font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;padding:1rem 0;position:relative;overflow:hidden}
+.action-btn::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;opacity:.35;transition:opacity .3s}
+.action-btn .plus{font-size:1rem;line-height:1;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.action-btn:hover .plus{transform:rotate(90deg)}
+.action-btn:hover::after{opacity:1}
+
+/* ---------- preloader ---------- */
+.preload{position:fixed;inset:0;background:var(--g-900);z-index:100;display:flex;align-items:center;justify-content:center}
+.preload-text{color:var(--g-100);font-family:var(--mono);font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;opacity:0}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:1.1rem var(--pad);display:flex;align-items:center;justify-content:space-between;mix-blend-mode:difference;color:#fff}
+.brand{display:flex;align-items:baseline;gap:1rem}
+.brand-name{font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
+.brand-slogan{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;opacity:.7}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;opacity:.85;transition:opacity .25s}
+.nav-links a:hover{opacity:1}
+.burger{display:none;background:none;border:0;color:inherit;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;align-items:center;gap:.6rem}
+.burger-lines{display:inline-flex;flex-direction:column;gap:5px}
+.burger-lines span{display:block;width:22px;height:1.5px;background:currentColor;transition:transform .35s}
+
+/* fullscreen menu */
+.menu{position:fixed;inset:0;background:var(--g-900);color:var(--g-100);z-index:60;display:flex;flex-direction:column;justify-content:center;padding:var(--pad-lg);transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu.open{transform:translateY(0);visibility:visible}
+.menu a{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:600;letter-spacing:-.02em;padding:.35rem 0;opacity:.85;transition:opacity .25s,padding-left .3s}
+.menu a:hover{opacity:1;padding-left:1rem}
+.menu-close{position:absolute;top:1.2rem;right:var(--pad);background:none;border:0;color:var(--g-100);font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+.menu-contact{margin-top:2.5rem;display:flex;flex-direction:column;gap:.4rem}
+.menu-contact a{font-size:.9rem;font-family:var(--mono);opacity:.6}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--g-50);overflow:hidden;background:var(--g-900)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 18%;opacity:.55;filter:contrast(1.05) saturate(.9)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,34,32,.55) 0%,rgba(35,34,32,.15) 45%,rgba(35,34,32,.88) 100%)}
+.hero-big-name{position:absolute;bottom:-2vw;left:0;right:0;text-align:center;font-weight:700;font-size:clamp(5rem,17vw,19rem);letter-spacing:-.04em;line-height:1;color:rgba(245,244,241,.09);pointer-events:none;user-select:none;white-space:nowrap}
+.hero-layout{position:relative;z-index:2;padding:0 var(--pad) clamp(3rem,7vw,6rem)}
+.hero h1{font-size:clamp(2.6rem,6.5vw,6rem);font-weight:600;max-width:16ch;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.hero-line{height:1px;background:rgba(245,244,241,.25);margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.hero-details{display:grid;grid-template-columns:1.2fr 1fr auto;gap:var(--pad-lg);align-items:end}
+.hero-disciplines{display:flex;flex-direction:column}
+.hero-disc-link{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid rgba(245,244,241,.18);font-size:1.05rem;font-weight:500;position:relative;overflow:hidden}
+.hero-disc-link .explore{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;opacity:0;transform:translateX(-8px);transition:all .35s}
+.hero-disc-link:hover .explore{opacity:.8;transform:translateX(0)}
+.hero-recognition .label-text{opacity:.6;margin-bottom:.9rem;display:block}
+.hero-recognition div{font-size:.92rem;padding:.3rem 0;opacity:.9}
+.hero-cta .action-btn{color:var(--g-50)}
+
+/* ---------- achievements ---------- */
+.achievements{background:var(--g-900);color:var(--g-100);padding:var(--pad-lg) var(--pad)}
+.ach-grid{display:grid;grid-template-columns:repeat(5,1fr);border-left:1px solid rgba(245,244,241,.14)}
+.ach-item{padding:1.5rem;border-right:1px solid rgba(245,244,241,.14);position:relative}
+.ach-num{font-size:clamp(2rem,4vw,3.4rem);font-weight:600;letter-spacing:-.03em}
+.ach-cap{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;opacity:.55;margin-top:.6rem}
+.ach-label{margin-bottom:2.5rem}
+
+/* ---------- about split ---------- */
+.about-split{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--pad-lg);padding:var(--pad-lg) var(--pad);align-items:center}
+.about-split.rev{grid-template-columns:.85fr 1.15fr}
+.about-split h2{font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.about-split .parallax-wrap{aspect-ratio:4/5;max-height:70vh}
+.about-action{margin-top:2.2rem}
+
+/* ---------- typo titles ---------- */
+.typo-titles{padding:var(--pad-lg) var(--pad);overflow:hidden}
+.typo-row{display:flex;align-items:center;gap:2rem;border-bottom:1px solid var(--g-300);padding:1rem 0}
+.typo-word{font-size:clamp(3rem,9vw,8.5rem);font-weight:600;letter-spacing:-.035em;line-height:1.05;white-space:nowrap}
+.typo-img{width:clamp(90px,10vw,150px);aspect-ratio:3/2;border-radius:99px;overflow:hidden;flex:none}
+.typo-note{max-width:26rem;font-size:1.05rem;font-weight:500;line-height:1.45;color:var(--g-700)}
+.typo-row.is-3rd{justify-content:space-between}
+
+/* ---------- focus showcase panels ---------- */
+.showcase{display:flex;flex-direction:column}
+.showcase-panel{position:relative;min-height:78vh;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad-lg) var(--pad);color:var(--g-50);overflow:hidden}
+.showcase-bg{position:absolute;inset:0;z-index:0}
+.showcase-bg img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.showcase-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,34,32,.5),rgba(35,34,32,.2) 40%,rgba(35,34,32,.75))}
+.showcase-panel>*:not(.showcase-bg){position:relative;z-index:1}
+.showcase-title{font-size:clamp(2.8rem,7vw,6.5rem);font-weight:600;letter-spacing:-.03em}
+.showcase-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.showcase-foot p{max-width:30rem;font-weight:500;font-size:1.05rem}
+.showcase-plus{font-size:1.6rem;font-weight:300;border:1px solid rgba(245,244,241,.4);border-radius:50%;width:3rem;height:3rem;display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s}
+.showcase-panel:hover .showcase-plus{background:var(--g-50);color:var(--g-900)}
+.showcase-panel .label{background:rgba(35,34,32,.45);padding:.5rem .9rem;border-radius:99px;backdrop-filter:blur(6px);align-self:flex-start}
+
+/* ---------- quote ---------- */
+.quote{padding:var(--pad-lg) var(--pad);display:grid;grid-template-columns:auto 1fr;gap:var(--pad-lg);align-items:start}
+.quote-img{width:clamp(140px,16vw,220px);aspect-ratio:4/5;border-radius:99px 99px 8px 8px;overflow:hidden}
+.quote-line{height:1px;background:var(--g-300);margin-bottom:2.2rem}
+.quote-mark{font-size:3.5rem;font-weight:700;color:var(--wine);line-height:.6;font-family:Georgia,serif}
+.quote-text{font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:500;line-height:1.35;max-width:38ch;margin:1.2rem 0 2rem}
+.quote-text span{color:var(--g-500)}
+.quote-name{display:flex;align-items:center;gap:.8rem;font-size:1rem}
+.quote-name .dot{width:.35rem;height:.35rem;border-radius:50%;background:var(--wine)}
+.quote-name .role{color:var(--g-500)}
+
+/* ---------- expertise reveal ---------- */
+.reveal{background:var(--g-900);color:var(--g-100);position:relative;overflow:hidden}
+.reveal-head{padding:var(--pad-lg) var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.reveal-head h2{font-size:clamp(2.2rem,4.5vw,3.8rem)}
+.reveal-words{padding:0 var(--pad) var(--pad-lg);display:flex;flex-direction:column}
+.reveal-word{font-size:clamp(3.4rem,10vw,9.5rem);font-weight:700;letter-spacing:-.04em;line-height:1.02;color:rgba(245,244,241,.14);transition:color .5s;display:flex;align-items:center;gap:2rem}
+.reveal-word.lit{color:var(--g-100)}
+.reveal-word .inline-img{width:clamp(100px,11vw,170px);aspect-ratio:16/9;border-radius:99px;overflow:hidden;flex:none}
+
+/* ---------- services listing ---------- */
+.services-listing{background:var(--g-900);color:var(--g-100);position:relative}
+.svc-row{display:flex;justify-content:space-between;align-items:center;padding:1.6rem var(--pad);border-top:1px solid rgba(245,244,241,.13);position:relative;overflow:hidden;transition:color .35s;cursor:default}
+.svc-row:last-child{border-bottom:1px solid rgba(245,244,241,.13)}
+.svc-row::before{content:'';position:absolute;inset:0;background:var(--g-100);transform:scaleY(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.7,0,.2,1);z-index:0}
+.svc-row:hover::before{transform:scaleY(1)}
+.svc-row:hover{color:var(--g-900)}
+.svc-row>*{position:relative;z-index:1}
+.svc-name{font-size:clamp(1.15rem,2vw,1.6rem);font-weight:600}
+.svc-meta{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;opacity:.6}
+
+/* ---------- affiliations ---------- */
+.affil-title{display:grid;grid-template-columns:auto 1fr auto;gap:var(--pad-lg);align-items:start;padding:var(--pad-lg) var(--pad) var(--pad)}
+.affil-title .side{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--g-500)}
+.affil-title h2{font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:500;max-width:34ch;margin-top:1.2rem}
+.affil-grid{display:grid;grid-template-columns:repeat(5,1fr);padding:0 var(--pad) var(--pad-lg)}
+.affil-block{padding:2.2rem 1.4rem;border-bottom:1px solid var(--g-300);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--g-700);min-height:7rem;transition:background .3s}
+.affil-block:hover{background:var(--g-50)}
+
+/* ---------- publications ---------- */
+.pubs{padding:var(--pad-lg) var(--pad);display:flex;flex-direction:column;gap:var(--pad-lg)}
+.pub-item{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--pad-lg);align-items:end}
+.pub-item .parallax-wrap{aspect-ratio:16/10}
+.pub-about h2{font-size:clamp(1.6rem,3vw,2.4rem);display:inline-flex;align-items:baseline;gap:1rem}
+.pub-about h2 .plus{color:var(--wine);font-weight:400;transition:transform .4s}
+.pub-about a:hover .plus{transform:rotate(90deg)}
+.pub-desc{font-size:clamp(1.1rem,1.7vw,1.45rem);font-weight:500;line-height:1.4;color:var(--g-700);margin:1.4rem 0 2rem}
+.pub-details{display:flex;gap:2.5rem;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--g-500);border-top:1px solid var(--g-300);padding-top:1.2rem}
+
+/* ---------- cta compact ---------- */
+.cta-compact{margin:0 var(--pad);background:var(--wine);color:var(--g-50);display:grid;grid-template-columns:1.4fr .8fr 1fr;border-radius:6px;overflow:hidden}
+.cta-block{padding:var(--pad-lg) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:3rem}
+.cta-block h2{font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:500;line-height:1.3}
+.cta-img{min-height:320px}
+.cta-block .action-btn{color:var(--g-50);align-self:flex-start}
+.cta-block .small{font-size:1rem;font-weight:500;opacity:.8}
+
+/* ---------- speaking ---------- */
+.speak-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--g-300);border:1px solid var(--g-300);margin:0 var(--pad) var(--pad-lg)}
+.speak-card{background:var(--g-100);padding:2.4rem;display:flex;flex-direction:column;gap:1.4rem;min-height:16rem;transition:background .3s}
+.speak-card:hover{background:var(--g-50)}
+.speak-card h3{font-size:1.15rem;font-weight:600;line-height:1.35}
+.speak-card p{color:var(--g-700);font-size:.95rem}
+.speak-card .when{margin-top:auto;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--g-500)}
+
+/* ---------- image split ---------- */
+.img-split{display:grid;grid-template-columns:1.25fr .75fr;gap:var(--pad);padding:0 var(--pad) var(--pad-lg)}
+.img-split .parallax-wrap:first-child{aspect-ratio:16/10}
+.img-split .parallax-wrap:last-child{aspect-ratio:4/5;margin-top:var(--pad-lg)}
+
+/* ---------- journal ---------- */
+.journal{padding:var(--pad-lg) var(--pad)}
+.journal-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--g-300);padding-bottom:1.6rem;margin-bottom:var(--pad)}
+.journal-head h2{font-size:clamp(3rem,8vw,7rem);font-weight:700;letter-spacing:-.035em;line-height:1}
+.journal-cats{display:flex;gap:1.6rem;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--g-500)}
+.journal-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad)}
+.journal-card .parallax-wrap{aspect-ratio:16/10;margin-bottom:1.6rem}
+.journal-card .cat{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--g-500)}
+.journal-card h3{font-size:clamp(1.3rem,2.2vw,1.9rem);margin:.8rem 0 1.2rem;max-width:24ch}
+
+/* ---------- footer ---------- */
+.footer{background:var(--g-900);color:var(--g-100);position:relative;overflow:hidden}
+.footer-cta{padding:var(--pad-lg) var(--pad);display:grid;grid-template-columns:1.2fr .8fr;gap:var(--pad-lg);align-items:center;position:relative;z-index:1}
+.footer-cta h2{font-size:clamp(2rem,4.5vw,3.8rem);font-weight:600;max-width:16ch;margin-bottom:2.2rem}
+.footer-cta .action-btn{color:var(--g-100)}
+.footer-cta-img{aspect-ratio:4/3;border-radius:6px;overflow:hidden;max-height:46vh}
+.footer-big-text{font-weight:700;font-size:clamp(4rem,14vw,15rem);letter-spacing:-.04em;line-height:1;color:rgba(245,244,241,.06);white-space:nowrap;text-align:center;user-select:none;pointer-events:none;margin-top:-2vw}
+.footer-content{border-top:1px solid rgba(245,244,241,.14);padding:var(--pad) var(--pad) 2rem;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--pad-lg);position:relative;z-index:1}
+.footer-brand .brand-name{font-size:1.2rem}
+.footer-col-title{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;opacity:.5;margin:1.6rem 0 .4rem}
+.footer-col a,.footer-col div{display:block;padding:.28rem 0;font-size:.92rem;opacity:.85;transition:opacity .25s}
+.footer-col a:hover{opacity:1}
+.footer-note{grid-column:1/-1;border-top:1px solid rgba(245,244,241,.1);padding-top:1.4rem;display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;opacity:.45}
+
+/* ---------- reveal-on-scroll ---------- */
+.fade{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1)}
+.fade.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .burger{display:inline-flex}
+  .brand{flex-direction:column;align-items:flex-start;gap:.2rem}
+  .hero-details{grid-template-columns:1fr;gap:2rem}
+  .ach-grid{grid-template-columns:repeat(2,1fr)}
+  .ach-item{border-bottom:1px solid rgba(245,244,241,.14)}
+  .about-split,.about-split.rev{grid-template-columns:1fr;gap:2rem}
+  .quote{grid-template-columns:1fr}
+  .affil-grid{grid-template-columns:repeat(2,1fr)}
+  .pub-item{grid-template-columns:1fr}
+  .cta-compact{grid-template-columns:1fr}
+  .speak-grid{grid-template-columns:1fr}
+  .img-split{grid-template-columns:1fr}
+  .img-split .parallax-wrap:last-child{margin-top:0}
+  .journal-grid{grid-template-columns:1fr}
+  .footer-cta{grid-template-columns:1fr}
+  .footer-content{grid-template-columns:1fr}
+  .typo-row.is-3rd{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:420px){
+  .burger-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- preloader -->
+<div class="preload" id="preload"><div class="preload-text" id="preloadText">Internal medicine &amp; lifestyle medicine consultant</div></div>
+
+<!-- nav -->
+<nav class="nav">
+  <div class="brand">
+    <a href="#" class="brand-name">Dr. Majed Alnabulsi</a>
+    <span class="brand-slogan">lifestyle medicine</span>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#publications">Publications</a>
+    <a href="#journal">Insights</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="burger" id="burgerBtn" aria-label="Menu"><span class="burger-lines"><span></span><span></span></span><span class="burger-label">Menu</span></button>
+</nav>
+
+<!-- fullscreen menu -->
+<div class="menu" id="menu">
+  <button class="menu-close" id="menuClose">Close</button>
+  <a href="#about">About</a>
+  <a href="#focus">Focus areas</a>
+  <a href="#expertise">Expertise</a>
+  <a href="#publications">Publications</a>
+  <a href="#journal">Insights</a>
+  <a href="#contact">Contact</a>
+  <div class="menu-contact">
+    <a href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener">Book at My Clinic</a>
+    <a href="https://www.instagram.com/dr.majedalnabulsi/" target="_blank" rel="noopener">@dr.majedalnabulsi</a>
+  </div>
+</div>
+
+<main>
+
+<!-- hero -->
+<header class="hero">
+  <div class="hero-bg"><img src="majed.jpg" alt="Dr. Majed Alnabulsi" /></div>
+  <div class="hero-big-name">Alnabulsi</div>
+  <div class="hero-layout">
+    <h1>Health defined by evidence, not fads</h1>
+    <div class="hero-line"></div>
+    <div class="hero-details">
+      <div class="hero-disciplines">
+        <a class="hero-disc-link" href="#expertise">Internal Medicine <span class="explore">Explore +</span></a>
+        <a class="hero-disc-link" href="#focus">Lifestyle Medicine <span class="explore">Explore +</span></a>
+        <a class="hero-disc-link" href="#expertise">Preventive Care <span class="explore">Explore +</span></a>
+      </div>
+      <div class="hero-recognition">
+        <span class="label-text">Recognition</span>
+        <div>American Board of Internal Medicine</div>
+        <div>American Board of Lifestyle Medicine</div>
+        <div>BII Health Congress Speaker 2026</div>
+      </div>
+      <div class="hero-cta">
+        <a class="action-btn" href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener"><span class="plus">+</span> Consultation</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- achievements -->
+<section class="achievements dark">
+  <div class="ach-label label"><span class="label-dot"></span><span class="label-text">At a glance</span></div>
+  <div class="ach-grid">
+    <div class="ach-item fade"><div class="ach-num">2×</div><div class="ach-cap">Board certified</div></div>
+    <div class="ach-item fade"><div class="ach-num">4+</div><div class="ach-cap">Publications</div></div>
+    <div class="ach-item fade"><div class="ach-num">20+</div><div class="ach-cap">Citations</div></div>
+    <div class="ach-item fade"><div class="ach-num">2026</div><div class="ach-cap">Congress speaker</div></div>
+    <div class="ach-item fade"><div class="ach-num">Jeddah</div><div class="ach-cap">Based in KSA</div></div>
+  </div>
+</section>
+
+<!-- about split 1 -->
+<section class="about-split" id="about">
+  <div class="fade">
+    <h2>Dr. Majed Alnabulsi is a consultant of internal medicine and one of the few physicians in Saudi Arabia certified by both the American Board of Internal Medicine and the American Board of Lifestyle Medicine — treating disease and the habits that cause it.</h2>
+  </div>
+  <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1600&q=80&auto=format&fit=crop" alt="Stethoscope on a desk" /></div>
+</section>
+
+<!-- about split 2 -->
+<section class="about-split rev">
+  <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1600&q=80&auto=format&fit=crop" alt="Balanced healthy meal" /></div>
+  <div class="fade">
+    <h2>Every consultation begins by reading the patient honestly — their sleep, their food, their movement, their stress — before deciding what medicine should add, change, or prevent. Nothing is prescribed before the right questions have been asked.</h2>
+    <div class="about-action">
+      <a class="action-btn" href="#expertise"><span class="plus">+</span> How he works</a>
+    </div>
+  </div>
+</section>
+
+<!-- typo titles -->
+<section class="typo-titles">
+  <div class="typo-row fade">
+    <div class="typo-img"><img src="majed.jpg" alt="Dr. Majed Alnabulsi portrait" style="object-position:center 20%" /></div>
+    <div class="typo-word">Evidence</div>
+  </div>
+  <div class="typo-row fade">
+    <div class="typo-word">Prevention</div>
+  </div>
+  <div class="typo-row is-3rd fade">
+    <div class="typo-word">Lasting health</div>
+    <div class="typo-note">What the practice is built on. Three principles that run through every patient he sees.</div>
+  </div>
+</section>
+
+<!-- focus showcase -->
+<section class="showcase" id="focus">
+  <div class="showcase-panel">
+    <div class="showcase-bg"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1920&q=80&auto=format&fit=crop" alt="Fresh vegetables" /></div>
+    <div class="label"><span class="label-dot"></span><span class="label-text">Food as medicine</span></div>
+    <div>
+      <div class="showcase-title">Nutrition &amp; Metabolic Health</div>
+      <div class="showcase-foot">
+        <p>Sustainable, evidence-based nutrition for weight, blood sugar, and long-term metabolic health — no detoxes, no miracle diets.</p>
+        <div class="showcase-plus">+</div>
+      </div>
+    </div>
+  </div>
+  <div class="showcase-panel">
+    <div class="showcase-bg"><img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=1920&q=80&auto=format&fit=crop" alt="Restful bedroom" /></div>
+    <div class="label"><span class="label-dot"></span><span class="label-text">Recovery is treatment</span></div>
+    <div>
+      <div class="showcase-title">Sleep &amp; Recovery</div>
+      <div class="showcase-foot">
+        <p>Sleep quality, sleep apnea, and the weight–sleep connection — because no treatment plan works on an exhausted body.</p>
+        <div class="showcase-plus">+</div>
+      </div>
+    </div>
+  </div>
+  <div class="showcase-panel">
+    <div class="showcase-bg"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1920&q=80&auto=format&fit=crop" alt="Person exercising outdoors" /></div>
+    <div class="label"><span class="label-dot"></span><span class="label-text">Small habits, compounded</span></div>
+    <div>
+      <div class="showcase-title">Movement &amp; Habits</div>
+      <div class="showcase-foot">
+        <p>Physical activity and behaviour change built into real life in Jeddah — designed to survive Ramadan, work, and weather.</p>
+        <div class="showcase-plus">+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- quote -->
+<section class="quote">
+  <div class="quote-img fade"><img class="cover" src="majed.jpg" alt="Dr. Majed Alnabulsi" style="object-position:center 15%" /></div>
+  <div class="fade">
+    <div class="quote-line"></div>
+    <div class="quote-mark">“</div>
+    <p class="quote-text">Your lifestyle is your health. It is your medicine, and it is your prevention. <span>My job is to give you the evidence — and a plan you can actually live with.</span></p>
+    <div class="quote-name">
+      <strong>Dr. Majed Alnabulsi</strong>
+      <span class="dot"></span>
+      <span class="role">Internal Medicine &amp; Lifestyle Medicine Consultant</span>
+    </div>
+  </div>
+</section>
+
+<!-- expertise reveal -->
+<section class="reveal dark" id="expertise">
+  <div class="reveal-head">
+    <h2 class="fade">Expertise</h2>
+    <div class="label fade"><span class="label-dot"></span><span class="label-text">Clinical scope</span></div>
+  </div>
+  <div class="reveal-words">
+    <div class="reveal-word">Internal</div>
+    <div class="reveal-word">medicine</div>
+    <div class="reveal-word"><span>lifestyle</span><span class="inline-img"><img class="cover" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1200&q=80&auto=format&fit=crop" alt="Calm meditation at sunrise" /></span></div>
+  </div>
+  <div class="services-listing">
+    <div class="svc-row"><div class="svc-name">Internal Medicine Consultations</div><div class="svc-meta">Adult diagnosis &amp; care</div></div>
+    <div class="svc-row"><div class="svc-name">Lifestyle Medicine Programs</div><div class="svc-meta">Six pillars, one plan</div></div>
+    <div class="svc-row"><div class="svc-name">Metabolic &amp; Weight Health</div><div class="svc-meta">Diabetes · obesity · lipids</div></div>
+    <div class="svc-row"><div class="svc-name">Sleep Health</div><div class="svc-meta">Apnea &amp; sleep quality</div></div>
+    <div class="svc-row"><div class="svc-name">Preventive Screening</div><div class="svc-meta">Find it before it finds you</div></div>
+    <div class="svc-row"><div class="svc-name">Medical Education</div><div class="svc-meta">Faculty &amp; supervision</div></div>
+  </div>
+</section>
+
+<!-- affiliations -->
+<section>
+  <div class="affil-title">
+    <div class="side">Trusted</div>
+    <div>
+      <div class="label"><span class="label-dot"></span><span class="label-text">Affiliations</span></div>
+      <h2 class="fade">Practising, teaching, and researching across Saudi Arabia's leading medical institutions.</h2>
+    </div>
+    <div class="side">partnerships</div>
+  </div>
+  <div class="affil-grid">
+    <div class="affil-block fade">My Clinic<br/>Saudi Arabia</div>
+    <div class="affil-block fade">Batterjee<br/>Medical College</div>
+    <div class="affil-block fade">King Abdulaziz<br/>University</div>
+    <div class="affil-block fade">American Board of<br/>Internal Medicine</div>
+    <div class="affil-block fade">American Board of<br/>Lifestyle Medicine</div>
+  </div>
+</section>
+
+<!-- publications -->
+<section class="pubs" id="publications">
+  <div class="pub-item">
+    <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1600&q=80&auto=format&fit=crop" alt="Mediterranean ingredients" /></div>
+    <div class="pub-about fade">
+      <a href="https://www.cureus.com/articles/294574" target="_blank" rel="noopener"><h2>Mediterranean Diet &amp; Depression <span class="plus">+</span></h2></a>
+      <p class="pub-desc">A systematic review of the relationship between adherence to the Mediterranean diet and depressive symptoms — his most-cited work to date.</p>
+      <div class="pub-details"><span>Cureus, 2024</span><span>Systematic review</span></div>
+    </div>
+  </div>
+  <div class="pub-item">
+    <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80&auto=format&fit=crop" alt="Airplane wing above the clouds" /></div>
+    <div class="pub-about fade">
+      <a href="https://www.cureus.com/articles/224087" target="_blank" rel="noopener"><h2>In-Flight Medical Emergencies <span class="plus">+</span></h2></a>
+      <p class="pub-desc">Assessing physicians' awareness of their role when "is there a doctor on board?" is called at 38,000 feet.</p>
+      <div class="pub-details"><span>Cureus, 2024</span><span>Cross-sectional study</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- cta compact -->
+<section class="cta-compact">
+  <div class="cta-block">
+    <div class="label"><span class="label-dot" style="background:var(--g-100)"></span><span class="label-text">Action</span></div>
+    <h2>Thoughtful, evidence-based care begins with one conversation</h2>
+  </div>
+  <div class="cta-img"><img class="cover" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80&auto=format&fit=crop" alt="Modern medical consultation" /></div>
+  <div class="cta-block">
+    <p class="small">Care built on evidence, habits, and honest conversation.</p>
+    <a class="action-btn" href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener"><span class="plus">+</span> Book at My Clinic</a>
+  </div>
+</section>
+
+<!-- speaking -->
+<section class="section" id="speaking">
+  <div class="affil-title" style="padding:0 0 var(--pad)">
+    <div class="side">Speaking</div>
+    <div>
+      <div class="label"><span class="label-dot"></span><span class="label-text">Media &amp; stage</span></div>
+      <h2 class="fade">Sharing lifestyle medicine beyond the clinic — on stage, on campus, and online.</h2>
+    </div>
+    <div class="side">outreach</div>
+  </div>
+  <div class="speak-grid" style="margin:0">
+    <div class="speak-card fade">
+      <div class="label"><span class="label-dot"></span><span class="label-text">Congress</span></div>
+      <h3>BII Health Patient Experience Congress</h3>
+      <p>Speaking on lifestyle medicine and the patient experience in Jeddah.</p>
+      <div class="when">Jeddah · 29–30 June 2026</div>
+    </div>
+    <div class="speak-card fade">
+      <div class="label"><span class="label-dot"></span><span class="label-text">Teaching</span></div>
+      <h3>Batterjee Medical College</h3>
+      <p>Faculty member and clinical supervisor, training the next generation of Saudi physicians.</p>
+      <div class="when">Jeddah · Ongoing</div>
+    </div>
+    <div class="speak-card fade">
+      <div class="label"><span class="label-dot"></span><span class="label-text">Online</span></div>
+      <h3>Public health education</h3>
+      <p>Nutrition myths, sleep, and habit science explained in plain Arabic and English on Instagram and YouTube.</p>
+      <div class="when">@dr.majedalnabulsi</div>
+    </div>
+  </div>
+</section>
+
+<!-- image split -->
+<section class="img-split">
+  <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1600&q=80&auto=format&fit=crop" alt="Yoga at sunset" /></div>
+  <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=80&auto=format&fit=crop" alt="Healthy food spread" /></div>
+</section>
+
+<!-- journal -->
+<section class="journal" id="journal">
+  <div class="journal-head">
+    <h2>Insights</h2>
+    <div class="journal-cats"><span>Nutrition</span><span>Sleep</span><span>Habits</span></div>
+  </div>
+  <div class="journal-grid">
+    <div class="journal-card fade">
+      <div class="parallax-wrap"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1600&q=80&auto=format&fit=crop" alt="Colourful vegetables" /></div>
+      <div class="cat">Nutrition</div>
+      <h3>Why most diets fail by February — and what actually works</h3>
+      <a class="action-btn" href="https://www.instagram.com/dr.majedalnabulsi/" target="_blank" rel="noopener"><span class="plus">+</span> Read on Instagram</a>
+    </div>
+    <div class="journal-card fade">
+      <div class="parallax-wrap"><img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=1600&q=80&auto=format&fit=crop" alt="Calm bedroom at dusk" /></div>
+      <div class="cat">Sleep</div>
+      <h3>The weight–sleep connection your scale isn't telling you about</h3>
+      <a class="action-btn" href="https://www.instagram.com/dr.majedalnabulsi/" target="_blank" rel="noopener"><span class="plus">+</span> Read on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer class="footer dark" id="contact">
+  <div class="footer-cta">
+    <div class="fade">
+      <h2>Ready to make your lifestyle your medicine?</h2>
+      <a class="action-btn" href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener"><span class="plus">+</span> Book a consultation</a>
+    </div>
+    <div class="footer-cta-img fade"><img class="cover" src="majed.jpg" alt="Dr. Majed Alnabulsi" style="object-position:center 12%" /></div>
+  </div>
+  <div class="footer-big-text">Consultation</div>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="brand-name">Dr. Majed Alnabulsi</div>
+      <div class="footer-col-title">About</div>
+      <div style="opacity:.85;font-size:.92rem">Internal medicine &amp; lifestyle medicine consultant</div>
+      <div class="footer-col-title">Location</div>
+      <div style="opacity:.85;font-size:.92rem">Jeddah, Saudi Arabia</div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Site</div>
+      <a href="#about">About</a>
+      <a href="#focus">Focus areas</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#publications">Publications</a>
+      <a href="#journal">Insights</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Connect</div>
+      <a href="https://www.instagram.com/dr.majedalnabulsi/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@Dr.MajedAlnabulsi" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://sa.linkedin.com/in/majed-alnabulsi-33a319b6" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener">Book at My Clinic</a>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 Dr. Majed Alnabulsi</span>
+      <span>Demo website — Version Two</span>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+<script>
+// smooth scroll (mirrors the Halston stack)
+if (window.Lenis) new Lenis({ autoRaf: true, anchors: true });
+
+// preloader
+const preload = document.getElementById('preload');
+const preloadText = document.getElementById('preloadText');
+if (window.gsap) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.timeline()
+    .to(preloadText, { opacity: 1, duration: .6, ease: 'power2.out' })
+    .to(preloadText, { opacity: 0, duration: .4, delay: .5 })
+    .to(preload, { yPercent: -100, duration: .8, ease: 'power3.inOut', onComplete: () => preload.remove() })
+    .from('.hero h1', { y: 60, opacity: 0, duration: 1, ease: 'power3.out' }, '-=.3')
+    .from('.hero-details > *', { y: 30, opacity: 0, stagger: .12, duration: .8, ease: 'power3.out' }, '-=.6');
+
+  // parallax on wrapped images
+  document.querySelectorAll('.parallax-wrap img, .showcase-bg img').forEach(img => {
+    gsap.fromTo(img, { yPercent: -8 }, {
+      yPercent: 8, ease: 'none',
+      scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
+
+  // hero big name drifts
+  gsap.to('.hero-big-name', {
+    yPercent: 30, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+  });
+
+  // expertise giant words light up as they pass
+  document.querySelectorAll('.reveal-word').forEach(w => {
+    ScrollTrigger.create({
+      trigger: w, start: 'top 75%',
+      onEnter: () => w.classList.add('lit'),
+      onLeaveBack: () => w.classList.remove('lit')
+    });
+  });
+} else {
+  preload.remove();
+}
+
+// fade-in reveals
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+// menu
+const menu = document.getElementById('menu');
+document.getElementById('burgerBtn').addEventListener('click', () => menu.classList.add('open'));
+document.getElementById('menuClose').addEventListener('click', () => menu.classList.remove('open'));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+</script>
+</body>
+</html>
