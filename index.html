@@ -1,34 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<title>Dr. Majed Alnabulsi — Internal Medicine & Lifestyle Medicine</title>
-<meta name="description" content="Dr. Majed Alnabulsi is a double board-certified internal medicine and lifestyle medicine consultant based in Jeddah, Saudi Arabia. Health built on evidence, not fads." />
+<title>د. ماجد النابلسي — استشاري الطب الباطني وطب نمط الحياة</title>
+<meta name="description" content="د. ماجد النابلسي استشاري طب باطني حاصل على بورد مزدوج في الطب الباطني وطب نمط الحياة، مقيم في جدة، المملكة العربية السعودية. صحة تُبنى على الدليل، لا على الصيحات العابرة." />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
 :root{
   /* Halston-derived palette: warm greige primary, deep wine secondary */
   --g-50:#f5f4f1; --g-100:#eceae5; --g-200:#dcdad3; --g-300:#c2c0b7;
   --g-500:#99988f; --g-700:#4a4841; --g-800:#33322e; --g-900:#232220;
   --wine:#583939; --wine-dark:#3f2929;
-  --display:'General Sans',Arial,sans-serif;
-  --mono:'JetBrains Mono',monospace;
+  --display:'Cairo',Tahoma,Arial,sans-serif;
+  --mono:'Noto Kufi Arabic',Tahoma,sans-serif;
   --pad:clamp(1.25rem,.95rem + 1.5vw,3rem);
   --pad-lg:clamp(2rem,1.3rem + 3.5vw,6rem);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:auto}
-body{font-family:var(--display);background:var(--g-100);color:var(--g-900);font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--display);background:var(--g-100);color:var(--g-900);font-size:1rem;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
+h1,h2,h3{font-weight:600;line-height:1.3;letter-spacing:0}
 
 /* ---------- shared atoms ---------- */
 .label{display:inline-flex;align-items:center;gap:.55rem}
 .label-dot{width:.4rem;height:.4rem;border-radius:50%;background:var(--wine);flex:none}
-.label-text{font-family:var(--mono);font-size:.72rem;font-weight:400;text-transform:uppercase;letter-spacing:.08em}
+.label-text{font-family:var(--mono);font-size:.72rem;font-weight:400;letter-spacing:0}
 .dark .label-dot{background:var(--g-300)}
 .section{padding:var(--pad-lg) var(--pad)}
 .cover{width:100%;height:100%;object-fit:cover}
@@ -36,34 +37,34 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 .parallax-wrap img{height:115%;width:100%;object-fit:cover;will-change:transform}
 
 /* action button — mono, line under, arrow swap */
-.action-btn{display:inline-flex;align-items:center;gap:.75rem;font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;padding:1rem 0;position:relative;overflow:hidden}
-.action-btn::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;opacity:.35;transition:opacity .3s}
+.action-btn{display:inline-flex;align-items:center;gap:.75rem;font-family:var(--mono);font-size:.85rem;padding:1rem 0;position:relative;overflow:hidden}
+.action-btn::after{content:'';position:absolute;right:0;bottom:0;width:100%;height:1px;background:currentColor;opacity:.35;transition:opacity .3s}
 .action-btn .plus{font-size:1rem;line-height:1;transition:transform .45s cubic-bezier(.6,0,.2,1)}
 .action-btn:hover .plus{transform:rotate(90deg)}
 .action-btn:hover::after{opacity:1}
 
 /* ---------- preloader ---------- */
 .preload{position:fixed;inset:0;background:var(--g-900);z-index:100;display:flex;align-items:center;justify-content:center}
-.preload-text{color:var(--g-100);font-family:var(--mono);font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;opacity:0}
+.preload-text{color:var(--g-100);font-family:var(--mono);font-size:.9rem;letter-spacing:0;opacity:0}
 
 /* ---------- nav ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:1.1rem var(--pad);display:flex;align-items:center;justify-content:space-between;mix-blend-mode:difference;color:#fff}
 .brand{display:flex;align-items:baseline;gap:1rem}
-.brand-name{font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
-.brand-slogan{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;opacity:.7}
+.brand-name{font-weight:600;font-size:1.05rem;letter-spacing:0}
+.brand-slogan{font-family:var(--mono);font-size:.7rem;letter-spacing:0;opacity:.7}
 .nav-links{display:flex;gap:2rem}
-.nav-links a{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;opacity:.85;transition:opacity .25s}
+.nav-links a{font-family:var(--mono);font-size:.8rem;letter-spacing:0;opacity:.85;transition:opacity .25s}
 .nav-links a:hover{opacity:1}
-.burger{display:none;background:none;border:0;color:inherit;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;align-items:center;gap:.6rem}
+.burger{display:none;background:none;border:0;color:inherit;font-family:var(--mono);font-size:.8rem;letter-spacing:0;cursor:pointer;align-items:center;gap:.6rem}
 .burger-lines{display:inline-flex;flex-direction:column;gap:5px}
 .burger-lines span{display:block;width:22px;height:1.5px;background:currentColor;transition:transform .35s}
 
 /* fullscreen menu */
 .menu{position:fixed;inset:0;background:var(--g-900);color:var(--g-100);z-index:60;display:flex;flex-direction:column;justify-content:center;padding:var(--pad-lg);transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
 .menu.open{transform:translateY(0);visibility:visible}
-.menu a{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:600;letter-spacing:-.02em;padding:.35rem 0;opacity:.85;transition:opacity .25s,padding-left .3s}
-.menu a:hover{opacity:1;padding-left:1rem}
-.menu-close{position:absolute;top:1.2rem;right:var(--pad);background:none;border:0;color:var(--g-100);font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+.menu a{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:600;letter-spacing:0;padding:.35rem 0;opacity:.85;transition:opacity .25s,padding-right .3s}
+.menu a:hover{opacity:1;padding-right:1rem}
+.menu-close{position:absolute;top:1.2rem;left:var(--pad);background:none;border:0;color:var(--g-100);font-family:var(--mono);font-size:.85rem;letter-spacing:0;cursor:pointer}
 .menu-contact{margin-top:2.5rem;display:flex;flex-direction:column;gap:.4rem}
 .menu-contact a{font-size:.9rem;font-family:var(--mono);opacity:.6}
 
@@ -72,14 +73,14 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 .hero-bg{position:absolute;inset:0}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 18%;opacity:.55;filter:contrast(1.05) saturate(.9)}
 .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,34,32,.55) 0%,rgba(35,34,32,.15) 45%,rgba(35,34,32,.88) 100%)}
-.hero-big-name{position:absolute;bottom:-2vw;left:0;right:0;text-align:center;font-weight:700;font-size:clamp(5rem,17vw,19rem);letter-spacing:-.04em;line-height:1;color:rgba(245,244,241,.09);pointer-events:none;user-select:none;white-space:nowrap}
+.hero-big-name{position:absolute;bottom:-2vw;left:0;right:0;text-align:center;font-weight:700;font-size:clamp(5rem,17vw,19rem);letter-spacing:0;line-height:1;color:rgba(245,244,241,.09);pointer-events:none;user-select:none;white-space:nowrap}
 .hero-layout{position:relative;z-index:2;padding:0 var(--pad) clamp(3rem,7vw,6rem)}
 .hero h1{font-size:clamp(2.6rem,6.5vw,6rem);font-weight:600;max-width:16ch;margin-bottom:clamp(2rem,4vw,3.5rem)}
 .hero-line{height:1px;background:rgba(245,244,241,.25);margin-bottom:clamp(1.5rem,3vw,2.5rem)}
 .hero-details{display:grid;grid-template-columns:1.2fr 1fr auto;gap:var(--pad-lg);align-items:end}
 .hero-disciplines{display:flex;flex-direction:column}
 .hero-disc-link{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid rgba(245,244,241,.18);font-size:1.05rem;font-weight:500;position:relative;overflow:hidden}
-.hero-disc-link .explore{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;opacity:0;transform:translateX(-8px);transition:all .35s}
+.hero-disc-link .explore{font-family:var(--mono);font-size:.75rem;letter-spacing:0;opacity:0;transform:translateX(8px);transition:all .35s}
 .hero-disc-link:hover .explore{opacity:.8;transform:translateX(0)}
 .hero-recognition .label-text{opacity:.6;margin-bottom:.9rem;display:block}
 .hero-recognition div{font-size:.92rem;padding:.3rem 0;opacity:.9}
@@ -87,25 +88,25 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 
 /* ---------- achievements ---------- */
 .achievements{background:var(--g-900);color:var(--g-100);padding:var(--pad-lg) var(--pad)}
-.ach-grid{display:grid;grid-template-columns:repeat(5,1fr);border-left:1px solid rgba(245,244,241,.14)}
-.ach-item{padding:1.5rem;border-right:1px solid rgba(245,244,241,.14);position:relative}
-.ach-num{font-size:clamp(2rem,4vw,3.4rem);font-weight:600;letter-spacing:-.03em}
-.ach-cap{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;opacity:.55;margin-top:.6rem}
+.ach-grid{display:grid;grid-template-columns:repeat(5,1fr);border-right:1px solid rgba(245,244,241,.14)}
+.ach-item{padding:1.5rem;border-left:1px solid rgba(245,244,241,.14);position:relative}
+.ach-num{font-size:clamp(2rem,4vw,3.4rem);font-weight:600;letter-spacing:0}
+.ach-cap{font-family:var(--mono);font-size:.75rem;letter-spacing:0;opacity:.55;margin-top:.6rem}
 .ach-label{margin-bottom:2.5rem}
 
 /* ---------- about split ---------- */
 .about-split{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--pad-lg);padding:var(--pad-lg) var(--pad);align-items:center}
 .about-split.rev{grid-template-columns:.85fr 1.15fr}
-.about-split h2{font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.about-split h2{font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:500;line-height:1.5;letter-spacing:0}
 .about-split .parallax-wrap{aspect-ratio:4/5;max-height:70vh}
 .about-action{margin-top:2.2rem}
 
 /* ---------- typo titles ---------- */
 .typo-titles{padding:var(--pad-lg) var(--pad);overflow:hidden}
 .typo-row{display:flex;align-items:center;gap:2rem;border-bottom:1px solid var(--g-300);padding:1rem 0}
-.typo-word{font-size:clamp(3rem,9vw,8.5rem);font-weight:600;letter-spacing:-.035em;line-height:1.05;white-space:nowrap}
+.typo-word{font-size:clamp(2.6rem,8vw,7.5rem);font-weight:600;letter-spacing:0;line-height:1.15;white-space:nowrap}
 .typo-img{width:clamp(90px,10vw,150px);aspect-ratio:3/2;border-radius:99px;overflow:hidden;flex:none}
-.typo-note{max-width:26rem;font-size:1.05rem;font-weight:500;line-height:1.45;color:var(--g-700)}
+.typo-note{max-width:26rem;font-size:1.05rem;font-weight:500;line-height:1.6;color:var(--g-700)}
 .typo-row.is-3rd{justify-content:space-between}
 
 /* ---------- focus showcase panels ---------- */
@@ -115,7 +116,7 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 .showcase-bg img{width:100%;height:120%;object-fit:cover;will-change:transform}
 .showcase-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,34,32,.5),rgba(35,34,32,.2) 40%,rgba(35,34,32,.75))}
 .showcase-panel>*:not(.showcase-bg){position:relative;z-index:1}
-.showcase-title{font-size:clamp(2.8rem,7vw,6.5rem);font-weight:600;letter-spacing:-.03em}
+.showcase-title{font-size:clamp(2.4rem,6.5vw,5.8rem);font-weight:600;letter-spacing:0}
 .showcase-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
 .showcase-foot p{max-width:30rem;font-weight:500;font-size:1.05rem}
 .showcase-plus{font-size:1.6rem;font-weight:300;border:1px solid rgba(245,244,241,.4);border-radius:50%;width:3rem;height:3rem;display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s}
@@ -127,7 +128,7 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 .quote-img{width:clamp(140px,16vw,220px);aspect-ratio:4/5;border-radius:99px 99px 8px 8px;overflow:hidden}
 .quote-line{height:1px;background:var(--g-300);margin-bottom:2.2rem}
 .quote-mark{font-size:3.5rem;font-weight:700;color:var(--wine);line-height:.6;font-family:Georgia,serif}
-.quote-text{font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:500;line-height:1.35;max-width:38ch;margin:1.2rem 0 2rem}
+.quote-text{font-size:clamp(1.3rem,2.4vw,2rem);font-weight:500;line-height:1.6;max-width:38ch;margin:1.2rem 0 2rem}
 .quote-text span{color:var(--g-500)}
 .quote-name{display:flex;align-items:center;gap:.8rem;font-size:1rem}
 .quote-name .dot{width:.35rem;height:.35rem;border-radius:50%;background:var(--wine)}
@@ -138,7 +139,7 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 .reveal-head{padding:var(--pad-lg) var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
 .reveal-head h2{font-size:clamp(2.2rem,4.5vw,3.8rem)}
 .reveal-words{padding:0 var(--pad) var(--pad-lg);display:flex;flex-direction:column}
-.reveal-word{font-size:clamp(3.4rem,10vw,9.5rem);font-weight:700;letter-spacing:-.04em;line-height:1.02;color:rgba(245,244,241,.14);transition:color .5s;display:flex;align-items:center;gap:2rem}
+.reveal-word{font-size:clamp(3rem,9vw,8.5rem);font-weight:700;letter-spacing:0;line-height:1.2;color:rgba(245,244,241,.14);transition:color .5s;display:flex;align-items:center;gap:2rem}
 .reveal-word.lit{color:var(--g-100)}
 .reveal-word .inline-img{width:clamp(100px,11vw,170px);aspect-ratio:16/9;border-radius:99px;overflow:hidden;flex:none}
 
@@ -150,31 +151,59 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 .svc-row:hover::before{transform:scaleY(1)}
 .svc-row:hover{color:var(--g-900)}
 .svc-row>*{position:relative;z-index:1}
-.svc-name{font-size:clamp(1.15rem,2vw,1.6rem);font-weight:600}
-.svc-meta{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;opacity:.6}
+.svc-name{font-size:clamp(1.1rem,1.9vw,1.5rem);font-weight:600}
+.svc-meta{font-family:var(--mono);font-size:.75rem;letter-spacing:0;opacity:.6}
 
 /* ---------- affiliations ---------- */
 .affil-title{display:grid;grid-template-columns:auto 1fr auto;gap:var(--pad-lg);align-items:start;padding:var(--pad-lg) var(--pad) var(--pad)}
-.affil-title .side{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--g-500)}
+.affil-title .side{font-family:var(--mono);font-size:.75rem;letter-spacing:0;color:var(--g-500)}
 .affil-title h2{font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:500;max-width:34ch;margin-top:1.2rem}
 .affil-grid{display:grid;grid-template-columns:repeat(5,1fr);padding:0 var(--pad) var(--pad-lg)}
-.affil-block{padding:2.2rem 1.4rem;border-bottom:1px solid var(--g-300);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--g-700);min-height:7rem;transition:background .3s}
+.affil-block{padding:2.2rem 1.4rem;border-bottom:1px solid var(--g-300);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-size:.82rem;letter-spacing:0;color:var(--g-700);min-height:7rem;transition:background .3s}
 .affil-block:hover{background:var(--g-50)}
+
+/* ---------- whatsapp float ---------- */
+.wa-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:70;width:3.6rem;height:3.6rem;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .3s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:1.8rem;height:1.8rem}
+.wa-tooltip{position:fixed;bottom:2rem;right:5.6rem;z-index:70;background:var(--g-900);color:var(--g-50);font-family:var(--mono);font-size:.75rem;letter-spacing:0;padding:.6rem 1rem;border-radius:99px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;transform:translateX(8px)}
+.wa-float:hover + .wa-tooltip{opacity:1;transform:translateX(0)}
+
+/* ---------- nav book button ---------- */
+.nav-book-btn{background:var(--wine);color:var(--g-50) !important;padding:.55rem 1.2rem;border-radius:99px;opacity:1 !important;font-weight:600;letter-spacing:0 !important;font-family:var(--display) !important;font-size:.9rem !important;transition:background .25s}
+.nav-book-btn:hover{background:var(--wine-dark);opacity:1 !important}
+
+/* ---------- trust badge ---------- */
+.trust-badge{display:flex;align-items:center;gap:.5rem;margin-top:1.4rem;font-size:.85rem;color:var(--g-50);opacity:.85;transition:opacity .25s}
+.trust-badge:hover{opacity:1}
+.trust-badge .stars{color:#f2c94c;letter-spacing:1px}
+
+/* ---------- visit clinic ---------- */
+.visit{padding:var(--pad-lg) var(--pad)}
+.visit-head{margin-bottom:var(--pad)}
+.visit-head h2{font-size:clamp(1.7rem,3vw,2.6rem);font-weight:500;max-width:26ch;line-height:1.4}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--pad)}
+.visit-photo{aspect-ratio:4/3;border-radius:6px;overflow:hidden}
+.visit-info{background:var(--g-900);color:var(--g-100);border-radius:6px;padding:2rem;display:flex;flex-direction:column;justify-content:center;gap:1.4rem}
+.visit-info .addr{font-size:1.05rem;font-weight:500;line-height:1.5}
+.visit-actions{display:flex;flex-direction:column;gap:.9rem}
+.visit-actions a{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.82rem;letter-spacing:0;padding:.7rem 1rem;border:1px solid rgba(245,244,241,.25);border-radius:99px;transition:background .25s,color .25s}
+.visit-actions a:hover{background:var(--g-100);color:var(--g-900)}
 
 /* ---------- publications ---------- */
 .pubs{padding:var(--pad-lg) var(--pad);display:flex;flex-direction:column;gap:var(--pad-lg)}
 .pub-item{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--pad-lg);align-items:end}
 .pub-item .parallax-wrap{aspect-ratio:16/10}
-.pub-about h2{font-size:clamp(1.6rem,3vw,2.4rem);display:inline-flex;align-items:baseline;gap:1rem}
+.pub-about h2{font-size:clamp(1.5rem,2.8vw,2.2rem);display:inline-flex;align-items:baseline;gap:1rem}
 .pub-about h2 .plus{color:var(--wine);font-weight:400;transition:transform .4s}
 .pub-about a:hover .plus{transform:rotate(90deg)}
-.pub-desc{font-size:clamp(1.1rem,1.7vw,1.45rem);font-weight:500;line-height:1.4;color:var(--g-700);margin:1.4rem 0 2rem}
-.pub-details{display:flex;gap:2.5rem;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--g-500);border-top:1px solid var(--g-300);padding-top:1.2rem}
+.pub-desc{font-size:clamp(1.05rem,1.6vw,1.35rem);font-weight:500;line-height:1.6;color:var(--g-700);margin:1.4rem 0 2rem}
+.pub-details{display:flex;gap:2.5rem;font-family:var(--mono);font-size:.8rem;letter-spacing:0;color:var(--g-500);border-top:1px solid var(--g-300);padding-top:1.2rem}
 
 /* ---------- cta compact ---------- */
 .cta-compact{margin:0 var(--pad);background:var(--wine);color:var(--g-50);display:grid;grid-template-columns:1.4fr .8fr 1fr;border-radius:6px;overflow:hidden}
 .cta-block{padding:var(--pad-lg) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:3rem}
-.cta-block h2{font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:500;line-height:1.3}
+.cta-block h2{font-size:clamp(1.4rem,2.2vw,2rem);font-weight:500;line-height:1.5}
 .cta-img{min-height:320px}
 .cta-block .action-btn{color:var(--g-50);align-self:flex-start}
 .cta-block .small{font-size:1rem;font-weight:500;opacity:.8}
@@ -183,9 +212,9 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 .speak-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--g-300);border:1px solid var(--g-300);margin:0 var(--pad) var(--pad-lg)}
 .speak-card{background:var(--g-100);padding:2.4rem;display:flex;flex-direction:column;gap:1.4rem;min-height:16rem;transition:background .3s}
 .speak-card:hover{background:var(--g-50)}
-.speak-card h3{font-size:1.15rem;font-weight:600;line-height:1.35}
+.speak-card h3{font-size:1.15rem;font-weight:600;line-height:1.5}
 .speak-card p{color:var(--g-700);font-size:.95rem}
-.speak-card .when{margin-top:auto;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--g-500)}
+.speak-card .when{margin-top:auto;font-family:var(--mono);font-size:.75rem;letter-spacing:0;color:var(--g-500)}
 
 /* ---------- image split ---------- */
 .img-split{display:grid;grid-template-columns:1.25fr .75fr;gap:var(--pad);padding:0 var(--pad) var(--pad-lg)}
@@ -195,26 +224,26 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 /* ---------- journal ---------- */
 .journal{padding:var(--pad-lg) var(--pad)}
 .journal-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--g-300);padding-bottom:1.6rem;margin-bottom:var(--pad)}
-.journal-head h2{font-size:clamp(3rem,8vw,7rem);font-weight:700;letter-spacing:-.035em;line-height:1}
-.journal-cats{display:flex;gap:1.6rem;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--g-500)}
+.journal-head h2{font-size:clamp(2.6rem,7vw,6rem);font-weight:700;letter-spacing:0;line-height:1.1}
+.journal-cats{display:flex;gap:1.6rem;font-family:var(--mono);font-size:.75rem;letter-spacing:0;color:var(--g-500)}
 .journal-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad)}
 .journal-card .parallax-wrap{aspect-ratio:16/10;margin-bottom:1.6rem}
-.journal-card .cat{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--g-500)}
-.journal-card h3{font-size:clamp(1.3rem,2.2vw,1.9rem);margin:.8rem 0 1.2rem;max-width:24ch}
+.journal-card .cat{font-family:var(--mono);font-size:.75rem;letter-spacing:0;color:var(--g-500)}
+.journal-card h3{font-size:clamp(1.25rem,2.1vw,1.7rem);margin:.8rem 0 1.2rem;max-width:24ch;line-height:1.5}
 
 /* ---------- footer ---------- */
 .footer{background:var(--g-900);color:var(--g-100);position:relative;overflow:hidden}
 .footer-cta{padding:var(--pad-lg) var(--pad);display:grid;grid-template-columns:1.2fr .8fr;gap:var(--pad-lg);align-items:center;position:relative;z-index:1}
-.footer-cta h2{font-size:clamp(2rem,4.5vw,3.8rem);font-weight:600;max-width:16ch;margin-bottom:2.2rem}
+.footer-cta h2{font-size:clamp(1.8rem,4vw,3.3rem);font-weight:600;max-width:16ch;margin-bottom:2.2rem;line-height:1.3}
 .footer-cta .action-btn{color:var(--g-100)}
 .footer-cta-img{aspect-ratio:4/3;border-radius:6px;overflow:hidden;max-height:46vh}
-.footer-big-text{font-weight:700;font-size:clamp(4rem,14vw,15rem);letter-spacing:-.04em;line-height:1;color:rgba(245,244,241,.06);white-space:nowrap;text-align:center;user-select:none;pointer-events:none;margin-top:-2vw}
+.footer-big-text{font-weight:700;font-size:clamp(4rem,14vw,15rem);letter-spacing:0;line-height:1;color:rgba(245,244,241,.06);white-space:nowrap;text-align:center;user-select:none;pointer-events:none;margin-top:-2vw}
 .footer-content{border-top:1px solid rgba(245,244,241,.14);padding:var(--pad) var(--pad) 2rem;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--pad-lg);position:relative;z-index:1}
 .footer-brand .brand-name{font-size:1.2rem}
-.footer-col-title{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;opacity:.5;margin:1.6rem 0 .4rem}
+.footer-col-title{font-family:var(--mono);font-size:.7rem;letter-spacing:0;opacity:.5;margin:1.6rem 0 .4rem}
 .footer-col a,.footer-col div{display:block;padding:.28rem 0;font-size:.92rem;opacity:.85;transition:opacity .25s}
 .footer-col a:hover{opacity:1}
-.footer-note{grid-column:1/-1;border-top:1px solid rgba(245,244,241,.1);padding-top:1.4rem;display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;opacity:.45}
+.footer-note{grid-column:1/-1;border-top:1px solid rgba(245,244,241,.1);padding-top:1.4rem;display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;letter-spacing:0;opacity:.45}
 
 /* ---------- reveal-on-scroll ---------- */
 .fade{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1)}
@@ -240,71 +269,84 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
   .footer-cta{grid-template-columns:1fr}
   .footer-content{grid-template-columns:1fr}
   .typo-row.is-3rd{flex-direction:column;align-items:flex-start}
+  .visit-grid{grid-template-columns:1fr}
 }
 @media(max-width:420px){
   .burger-label{display:none}
+}
+@media(max-width:480px){
+  .wa-float{width:3.2rem;height:3.2rem;bottom:1rem;right:1rem}
+  .wa-tooltip{display:none}
 }
 </style>
 </head>
 <body>
 
 <!-- preloader -->
-<div class="preload" id="preload"><div class="preload-text" id="preloadText">Internal medicine &amp; lifestyle medicine consultant</div></div>
+<div class="preload" id="preload"><div class="preload-text" id="preloadText">استشاري الطب الباطني وطب نمط الحياة</div></div>
 
 <!-- nav -->
 <nav class="nav">
   <div class="brand">
-    <a href="#" class="brand-name">Dr. Majed Alnabulsi</a>
-    <span class="brand-slogan">lifestyle medicine</span>
+    <a href="#" class="brand-name">د. ماجد النابلسي</a>
+    <span class="brand-slogan">طب نمط الحياة</span>
   </div>
   <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#expertise">Expertise</a>
-    <a href="#publications">Publications</a>
-    <a href="#journal">Insights</a>
-    <a href="#contact">Contact</a>
+    <a href="#about">نبذة</a>
+    <a href="#expertise">الخبرات</a>
+    <a href="#publications">الأبحاث</a>
+    <a href="#journal">مقالات</a>
+    <a href="#contact">تواصل</a>
+    <a class="nav-book-btn" href="https://wa.me/966500000000?text=مرحباً د. ماجد، أرغب في حجز استشارة" target="_blank" rel="noopener">احجز مكالمة</a>
   </div>
-  <button class="burger" id="burgerBtn" aria-label="Menu"><span class="burger-lines"><span></span><span></span></span><span class="burger-label">Menu</span></button>
+  <button class="burger" id="burgerBtn" aria-label="القائمة"><span class="burger-lines"><span></span><span></span></span><span class="burger-label">القائمة</span></button>
 </nav>
 
 <!-- fullscreen menu -->
 <div class="menu" id="menu">
-  <button class="menu-close" id="menuClose">Close</button>
-  <a href="#about">About</a>
-  <a href="#focus">Focus areas</a>
-  <a href="#expertise">Expertise</a>
-  <a href="#publications">Publications</a>
-  <a href="#journal">Insights</a>
-  <a href="#contact">Contact</a>
+  <button class="menu-close" id="menuClose">إغلاق</button>
+  <a href="#about">نبذة</a>
+  <a href="#focus">مجالات التركيز</a>
+  <a href="#expertise">الخبرات</a>
+  <a href="#publications">الأبحاث</a>
+  <a href="#journal">مقالات</a>
+  <a href="#contact">تواصل</a>
   <div class="menu-contact">
-    <a href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener">Book at My Clinic</a>
-    <a href="https://www.instagram.com/dr.majedalnabulsi/" target="_blank" rel="noopener">@dr.majedalnabulsi</a>
+    <a href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener">الحجز عبر My Clinic</a>
+    <a href="https://www.instagram.com/dr.majedalnabulsi/" target="_blank" rel="noopener" dir="ltr">@dr.majedalnabulsi</a>
   </div>
 </div>
+
+<!-- whatsapp -->
+<a class="wa-float" href="https://wa.me/966500000000?text=مرحباً د. ماجد، أرغب في حجز استشارة" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#fff"/><path d="M12.004 2.003c-5.514 0-9.997 4.483-9.997 9.997 0 1.763.462 3.486 1.34 5.003l-1.424 5.199 5.32-1.396a9.96 9.96 0 0 0 4.76 1.212h.004c5.514 0 9.997-4.483 9.997-9.997 0-2.671-1.04-5.182-2.928-7.07a9.933 9.933 0 0 0-7.072-2.948zm0 18.174h-.003a8.19 8.19 0 0 1-4.174-1.14l-.3-.178-3.155.828.842-3.075-.195-.316a8.16 8.16 0 0 1-1.253-4.373c0-4.516 3.674-8.19 8.191-8.19a8.14 8.14 0 0 1 5.792 2.402 8.14 8.14 0 0 1 2.398 5.795c0 4.516-3.674 8.19-8.143 8.19z" fill="#fff"/></svg>
+</a>
+<span class="wa-tooltip">تواصل عبر واتساب</span>
 
 <main>
 
 <!-- hero -->
 <header class="hero">
-  <div class="hero-bg"><img src="majed.jpg" alt="Dr. Majed Alnabulsi" /></div>
-  <div class="hero-big-name">Alnabulsi</div>
+  <div class="hero-bg"><img src="majed.jpg" alt="د. ماجد النابلسي" /></div>
+  <div class="hero-big-name">النابلسي</div>
   <div class="hero-layout">
-    <h1>Health defined by evidence, not fads</h1>
+    <h1>الصحة تُبنى على الدليل، لا على الصيحات العابرة</h1>
     <div class="hero-line"></div>
     <div class="hero-details">
       <div class="hero-disciplines">
-        <a class="hero-disc-link" href="#expertise">Internal Medicine <span class="explore">Explore +</span></a>
-        <a class="hero-disc-link" href="#focus">Lifestyle Medicine <span class="explore">Explore +</span></a>
-        <a class="hero-disc-link" href="#expertise">Preventive Care <span class="explore">Explore +</span></a>
+        <a class="hero-disc-link" href="#expertise">الطب الباطني <span class="explore">استكشاف +</span></a>
+        <a class="hero-disc-link" href="#focus">طب نمط الحياة <span class="explore">استكشاف +</span></a>
+        <a class="hero-disc-link" href="#expertise">الطب الوقائي <span class="explore">استكشاف +</span></a>
       </div>
       <div class="hero-recognition">
-        <span class="label-text">Recognition</span>
-        <div>American Board of Internal Medicine</div>
-        <div>American Board of Lifestyle Medicine</div>
-        <div>BII Health Congress Speaker 2026</div>
+        <span class="label-text">الاعتماد المهني</span>
+        <div>البورد الأمريكي للطب الباطني</div>
+        <div>البورد الأمريكي لطب نمط الحياة</div>
+        <div>متحدث في مؤتمر BII الصحي 2026</div>
+        <a class="trust-badge" href="https://www.google.com/search?q=My+Clinic+Jeddah+Dr+Majed+Alnabulsi+reviews" target="_blank" rel="noopener"><span class="stars">★★★★★</span> 4.9 · تقييمات جوجل</a>
       </div>
       <div class="hero-cta">
-        <a class="action-btn" href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener"><span class="plus">+</span> Consultation</a>
+        <a class="action-btn" href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener"><span class="plus">+</span> احجز استشارة</a>
       </div>
     </div>
   </div>
@@ -312,31 +354,31 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 
 <!-- achievements -->
 <section class="achievements dark">
-  <div class="ach-label label"><span class="label-dot"></span><span class="label-text">At a glance</span></div>
+  <div class="ach-label label"><span class="label-dot"></span><span class="label-text">نظرة سريعة</span></div>
   <div class="ach-grid">
-    <div class="ach-item fade"><div class="ach-num">2×</div><div class="ach-cap">Board certified</div></div>
-    <div class="ach-item fade"><div class="ach-num">4+</div><div class="ach-cap">Publications</div></div>
-    <div class="ach-item fade"><div class="ach-num">20+</div><div class="ach-cap">Citations</div></div>
-    <div class="ach-item fade"><div class="ach-num">2026</div><div class="ach-cap">Congress speaker</div></div>
-    <div class="ach-item fade"><div class="ach-num">Jeddah</div><div class="ach-cap">Based in KSA</div></div>
+    <div class="ach-item fade"><div class="ach-num">2×</div><div class="ach-cap">بورد مزدوج</div></div>
+    <div class="ach-item fade"><div class="ach-num">+4</div><div class="ach-cap">أبحاث منشورة</div></div>
+    <div class="ach-item fade"><div class="ach-num">+20</div><div class="ach-cap">استشهاد علمي</div></div>
+    <div class="ach-item fade"><div class="ach-num">2026</div><div class="ach-cap">متحدث مؤتمرات</div></div>
+    <div class="ach-item fade"><div class="ach-num">جدة</div><div class="ach-cap">مقره في السعودية</div></div>
   </div>
 </section>
 
 <!-- about split 1 -->
 <section class="about-split" id="about">
   <div class="fade">
-    <h2>Dr. Majed Alnabulsi is a consultant of internal medicine and one of the few physicians in Saudi Arabia certified by both the American Board of Internal Medicine and the American Board of Lifestyle Medicine — treating disease and the habits that cause it.</h2>
+    <h2>د. ماجد النابلسي استشاري طب باطني، ومن القلائل في المملكة العربية السعودية الحاصلين على اعتماد مزدوج من البورد الأمريكي للطب الباطني والبورد الأمريكي لطب نمط الحياة — يعالج المرض والعادات التي تسببه.</h2>
   </div>
-  <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1600&q=80&auto=format&fit=crop" alt="Stethoscope on a desk" /></div>
+  <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1600&q=80&auto=format&fit=crop" alt="سماعة طبية على مكتب" /></div>
 </section>
 
 <!-- about split 2 -->
 <section class="about-split rev">
-  <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1600&q=80&auto=format&fit=crop" alt="Balanced healthy meal" /></div>
+  <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1600&q=80&auto=format&fit=crop" alt="وجبة صحية متوازنة" /></div>
   <div class="fade">
-    <h2>Every consultation begins by reading the patient honestly — their sleep, their food, their movement, their stress — before deciding what medicine should add, change, or prevent. Nothing is prescribed before the right questions have been asked.</h2>
+    <h2>تبدأ كل استشارة بقراءة صادقة لحالة المريض — نومه، غذاؤه، حركته، وتوتره — قبل تحديد ما يجب أن يضيفه الطب أو يغيّره أو يمنعه. لا وصفة قبل أن تُطرح الأسئلة الصحيحة.</h2>
     <div class="about-action">
-      <a class="action-btn" href="#expertise"><span class="plus">+</span> How he works</a>
+      <a class="action-btn" href="#expertise"><span class="plus">+</span> كيف يعمل</a>
     </div>
   </div>
 </section>
@@ -344,49 +386,49 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 <!-- typo titles -->
 <section class="typo-titles">
   <div class="typo-row fade">
-    <div class="typo-img"><img src="majed.jpg" alt="Dr. Majed Alnabulsi portrait" style="object-position:center 20%" /></div>
-    <div class="typo-word">Evidence</div>
+    <div class="typo-img"><img src="majed.jpg" alt="صورة د. ماجد النابلسي" style="object-position:center 20%" /></div>
+    <div class="typo-word">الدليل</div>
   </div>
   <div class="typo-row fade">
-    <div class="typo-word">Prevention</div>
+    <div class="typo-word">الوقاية</div>
   </div>
   <div class="typo-row is-3rd fade">
-    <div class="typo-word">Lasting health</div>
-    <div class="typo-note">What the practice is built on. Three principles that run through every patient he sees.</div>
+    <div class="typo-word">صحة دائمة</div>
+    <div class="typo-note">هذه هي الركائز التي تُبنى عليها الممارسة. ثلاثة مبادئ تحضر مع كل مريض يقابله.</div>
   </div>
 </section>
 
 <!-- focus showcase -->
 <section class="showcase" id="focus">
   <div class="showcase-panel">
-    <div class="showcase-bg"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1920&q=80&auto=format&fit=crop" alt="Fresh vegetables" /></div>
-    <div class="label"><span class="label-dot"></span><span class="label-text">Food as medicine</span></div>
+    <div class="showcase-bg"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1920&q=80&auto=format&fit=crop" alt="خضروات طازجة" /></div>
+    <div class="label"><span class="label-dot"></span><span class="label-text">الغذاء دواء</span></div>
     <div>
-      <div class="showcase-title">Nutrition &amp; Metabolic Health</div>
+      <div class="showcase-title">التغذية وصحة الأيض</div>
       <div class="showcase-foot">
-        <p>Sustainable, evidence-based nutrition for weight, blood sugar, and long-term metabolic health — no detoxes, no miracle diets.</p>
+        <p>تغذية مستدامة قائمة على الدليل لضبط الوزن، سكر الدم، وصحة الأيض على المدى الطويل — بلا ديتوكس ولا حميات معجزة.</p>
         <div class="showcase-plus">+</div>
       </div>
     </div>
   </div>
   <div class="showcase-panel">
-    <div class="showcase-bg"><img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=1920&q=80&auto=format&fit=crop" alt="Restful bedroom" /></div>
-    <div class="label"><span class="label-dot"></span><span class="label-text">Recovery is treatment</span></div>
+    <div class="showcase-bg"><img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=1920&q=80&auto=format&fit=crop" alt="غرفة نوم هادئة" /></div>
+    <div class="label"><span class="label-dot"></span><span class="label-text">الراحة علاج</span></div>
     <div>
-      <div class="showcase-title">Sleep &amp; Recovery</div>
+      <div class="showcase-title">النوم والتعافي</div>
       <div class="showcase-foot">
-        <p>Sleep quality, sleep apnea, and the weight–sleep connection — because no treatment plan works on an exhausted body.</p>
+        <p>جودة النوم، انقطاع النفس النومي، والعلاقة بين الوزن والنوم — فلا تنجح أي خطة علاجية مع جسد منهك.</p>
         <div class="showcase-plus">+</div>
       </div>
     </div>
   </div>
   <div class="showcase-panel">
-    <div class="showcase-bg"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1920&q=80&auto=format&fit=crop" alt="Person exercising outdoors" /></div>
-    <div class="label"><span class="label-dot"></span><span class="label-text">Small habits, compounded</span></div>
+    <div class="showcase-bg"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1920&q=80&auto=format&fit=crop" alt="شخص يمارس الرياضة في الهواء الطلق" /></div>
+    <div class="label"><span class="label-dot"></span><span class="label-text">عادات صغيرة، أثر كبير</span></div>
     <div>
-      <div class="showcase-title">Movement &amp; Habits</div>
+      <div class="showcase-title">الحركة والعادات</div>
       <div class="showcase-foot">
-        <p>Physical activity and behaviour change built into real life in Jeddah — designed to survive Ramadan, work, and weather.</p>
+        <p>نشاط بدني وتغيير سلوكي يندمجان في الحياة اليومية بجدة — مصمّمان ليصمدا أمام رمضان والعمل والطقس.</p>
         <div class="showcase-plus">+</div>
       </div>
     </div>
@@ -395,15 +437,15 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 
 <!-- quote -->
 <section class="quote">
-  <div class="quote-img fade"><img class="cover" src="majed.jpg" alt="Dr. Majed Alnabulsi" style="object-position:center 15%" /></div>
+  <div class="quote-img fade"><img class="cover" src="majed.jpg" alt="د. ماجد النابلسي" style="object-position:center 15%" /></div>
   <div class="fade">
     <div class="quote-line"></div>
     <div class="quote-mark">“</div>
-    <p class="quote-text">Your lifestyle is your health. It is your medicine, and it is your prevention. <span>My job is to give you the evidence — and a plan you can actually live with.</span></p>
+    <p class="quote-text">نمط حياتك هو صحتك. هو دواؤك، وهو وقايتك. <span>مهمتي أن أقدّم لك الدليل — وخطة يمكنك أن تعيش بها فعلًا.</span></p>
     <div class="quote-name">
-      <strong>Dr. Majed Alnabulsi</strong>
+      <strong>د. ماجد النابلسي</strong>
       <span class="dot"></span>
-      <span class="role">Internal Medicine &amp; Lifestyle Medicine Consultant</span>
+      <span class="role">استشاري الطب الباطني وطب نمط الحياة</span>
     </div>
   </div>
 </section>
@@ -411,59 +453,59 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 <!-- expertise reveal -->
 <section class="reveal dark" id="expertise">
   <div class="reveal-head">
-    <h2 class="fade">Expertise</h2>
-    <div class="label fade"><span class="label-dot"></span><span class="label-text">Clinical scope</span></div>
+    <h2 class="fade">الخبرات</h2>
+    <div class="label fade"><span class="label-dot"></span><span class="label-text">النطاق السريري</span></div>
   </div>
   <div class="reveal-words">
-    <div class="reveal-word">Internal</div>
-    <div class="reveal-word">medicine</div>
-    <div class="reveal-word"><span>lifestyle</span><span class="inline-img"><img class="cover" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1200&q=80&auto=format&fit=crop" alt="Calm meditation at sunrise" /></span></div>
+    <div class="reveal-word">الطب</div>
+    <div class="reveal-word">الباطني</div>
+    <div class="reveal-word"><span>ونمط الحياة</span><span class="inline-img"><img class="cover" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1200&q=80&auto=format&fit=crop" alt="تأمل هادئ عند الفجر" /></span></div>
   </div>
   <div class="services-listing">
-    <div class="svc-row"><div class="svc-name">Internal Medicine Consultations</div><div class="svc-meta">Adult diagnosis &amp; care</div></div>
-    <div class="svc-row"><div class="svc-name">Lifestyle Medicine Programs</div><div class="svc-meta">Six pillars, one plan</div></div>
-    <div class="svc-row"><div class="svc-name">Metabolic &amp; Weight Health</div><div class="svc-meta">Diabetes · obesity · lipids</div></div>
-    <div class="svc-row"><div class="svc-name">Sleep Health</div><div class="svc-meta">Apnea &amp; sleep quality</div></div>
-    <div class="svc-row"><div class="svc-name">Preventive Screening</div><div class="svc-meta">Find it before it finds you</div></div>
-    <div class="svc-row"><div class="svc-name">Medical Education</div><div class="svc-meta">Faculty &amp; supervision</div></div>
+    <div class="svc-row"><div class="svc-name">استشارات الطب الباطني</div><div class="svc-meta">تشخيص ورعاية البالغين</div></div>
+    <div class="svc-row"><div class="svc-name">برامج طب نمط الحياة</div><div class="svc-meta">ست ركائز، خطة واحدة</div></div>
+    <div class="svc-row"><div class="svc-name">صحة الأيض والوزن</div><div class="svc-meta">السكري · السمنة · الدهون</div></div>
+    <div class="svc-row"><div class="svc-name">صحة النوم</div><div class="svc-meta">انقطاع النفس وجودة النوم</div></div>
+    <div class="svc-row"><div class="svc-name">الفحص الوقائي</div><div class="svc-meta">اكتشفه قبل أن يكتشفك</div></div>
+    <div class="svc-row"><div class="svc-name">التعليم الطبي</div><div class="svc-meta">تدريس وإشراف أكاديمي</div></div>
   </div>
 </section>
 
 <!-- affiliations -->
 <section>
   <div class="affil-title">
-    <div class="side">Trusted</div>
+    <div class="side">موثوق</div>
     <div>
-      <div class="label"><span class="label-dot"></span><span class="label-text">Affiliations</span></div>
-      <h2 class="fade">Practising, teaching, and researching across Saudi Arabia's leading medical institutions.</h2>
+      <div class="label"><span class="label-dot"></span><span class="label-text">الشراكات</span></div>
+      <h2 class="fade">ممارسة وتدريس وبحث عبر أبرز المؤسسات الطبية في المملكة العربية السعودية.</h2>
     </div>
-    <div class="side">partnerships</div>
+    <div class="side">شراكات</div>
   </div>
   <div class="affil-grid">
-    <div class="affil-block fade">My Clinic<br/>Saudi Arabia</div>
-    <div class="affil-block fade">Batterjee<br/>Medical College</div>
-    <div class="affil-block fade">King Abdulaziz<br/>University</div>
-    <div class="affil-block fade">American Board of<br/>Internal Medicine</div>
-    <div class="affil-block fade">American Board of<br/>Lifestyle Medicine</div>
+    <div class="affil-block fade">My Clinic<br/>السعودية</div>
+    <div class="affil-block fade">كلية باترجي<br/>الطبية</div>
+    <div class="affil-block fade">جامعة الملك<br/>عبدالعزيز</div>
+    <div class="affil-block fade">البورد الأمريكي<br/>للطب الباطني</div>
+    <div class="affil-block fade">البورد الأمريكي<br/>لطب نمط الحياة</div>
   </div>
 </section>
 
 <!-- publications -->
 <section class="pubs" id="publications">
   <div class="pub-item">
-    <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1600&q=80&auto=format&fit=crop" alt="Mediterranean ingredients" /></div>
+    <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1600&q=80&auto=format&fit=crop" alt="مكونات البحر الأبيض المتوسط" /></div>
     <div class="pub-about fade">
-      <a href="https://www.cureus.com/articles/294574" target="_blank" rel="noopener"><h2>Mediterranean Diet &amp; Depression <span class="plus">+</span></h2></a>
-      <p class="pub-desc">A systematic review of the relationship between adherence to the Mediterranean diet and depressive symptoms — his most-cited work to date.</p>
-      <div class="pub-details"><span>Cureus, 2024</span><span>Systematic review</span></div>
+      <a href="https://www.cureus.com/articles/294574" target="_blank" rel="noopener"><h2>الحمية المتوسطية والاكتئاب <span class="plus">+</span></h2></a>
+      <p class="pub-desc">مراجعة منهجية للعلاقة بين الالتزام بالحمية المتوسطية وأعراض الاكتئاب — أكثر أعماله استشهادًا حتى الآن.</p>
+      <div class="pub-details"><span>Cureus، 2024</span><span>مراجعة منهجية</span></div>
     </div>
   </div>
   <div class="pub-item">
-    <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80&auto=format&fit=crop" alt="Airplane wing above the clouds" /></div>
+    <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80&auto=format&fit=crop" alt="جناح طائرة فوق الغيوم" /></div>
     <div class="pub-about fade">
-      <a href="https://www.cureus.com/articles/224087" target="_blank" rel="noopener"><h2>In-Flight Medical Emergencies <span class="plus">+</span></h2></a>
-      <p class="pub-desc">Assessing physicians' awareness of their role when "is there a doctor on board?" is called at 38,000 feet.</p>
-      <div class="pub-details"><span>Cureus, 2024</span><span>Cross-sectional study</span></div>
+      <a href="https://www.cureus.com/articles/224087" target="_blank" rel="noopener"><h2>الطوارئ الطبية أثناء الطيران <span class="plus">+</span></h2></a>
+      <p class="pub-desc">تقييم وعي الأطباء بدورهم عندما يُعلن على ارتفاع 38,000 قدم: "هل يوجد طبيب على متن الطائرة؟"</p>
+      <div class="pub-details"><span>Cureus، 2024</span><span>دراسة مقطعية</span></div>
     </div>
   </div>
 </section>
@@ -471,72 +513,95 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 <!-- cta compact -->
 <section class="cta-compact">
   <div class="cta-block">
-    <div class="label"><span class="label-dot" style="background:var(--g-100)"></span><span class="label-text">Action</span></div>
-    <h2>Thoughtful, evidence-based care begins with one conversation</h2>
+    <div class="label"><span class="label-dot" style="background:var(--g-100)"></span><span class="label-text">إجراء</span></div>
+    <h2>رعاية مدروسة قائمة على الدليل تبدأ بمحادثة واحدة</h2>
   </div>
-  <div class="cta-img"><img class="cover" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80&auto=format&fit=crop" alt="Modern medical consultation" /></div>
+  <div class="cta-img"><img class="cover" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80&auto=format&fit=crop" alt="استشارة طبية حديثة" /></div>
   <div class="cta-block">
-    <p class="small">Care built on evidence, habits, and honest conversation.</p>
-    <a class="action-btn" href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener"><span class="plus">+</span> Book at My Clinic</a>
+    <p class="small">رعاية مبنية على الدليل والعادات والحوار الصادق.</p>
+    <a class="action-btn" href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener"><span class="plus">+</span> الحجز عبر My Clinic</a>
   </div>
 </section>
 
 <!-- speaking -->
 <section class="section" id="speaking">
   <div class="affil-title" style="padding:0 0 var(--pad)">
-    <div class="side">Speaking</div>
+    <div class="side">فعاليات</div>
     <div>
-      <div class="label"><span class="label-dot"></span><span class="label-text">Media &amp; stage</span></div>
-      <h2 class="fade">Sharing lifestyle medicine beyond the clinic — on stage, on campus, and online.</h2>
+      <div class="label"><span class="label-dot"></span><span class="label-text">الإعلام والمنصات</span></div>
+      <h2 class="fade">نشر طب نمط الحياة خارج أسوار العيادة — على المنصات، في الجامعات، وعبر الإنترنت.</h2>
     </div>
-    <div class="side">outreach</div>
+    <div class="side">تواصل مجتمعي</div>
   </div>
   <div class="speak-grid" style="margin:0">
     <div class="speak-card fade">
-      <div class="label"><span class="label-dot"></span><span class="label-text">Congress</span></div>
-      <h3>BII Health Patient Experience Congress</h3>
-      <p>Speaking on lifestyle medicine and the patient experience in Jeddah.</p>
-      <div class="when">Jeddah · 29–30 June 2026</div>
+      <div class="label"><span class="label-dot"></span><span class="label-text">مؤتمر</span></div>
+      <h3>مؤتمر BII لتجربة المريض الصحية</h3>
+      <p>متحدث حول طب نمط الحياة وتجربة المريض في جدة.</p>
+      <div class="when">جدة · 29–30 يونيو 2026</div>
     </div>
     <div class="speak-card fade">
-      <div class="label"><span class="label-dot"></span><span class="label-text">Teaching</span></div>
-      <h3>Batterjee Medical College</h3>
-      <p>Faculty member and clinical supervisor, training the next generation of Saudi physicians.</p>
-      <div class="when">Jeddah · Ongoing</div>
+      <div class="label"><span class="label-dot"></span><span class="label-text">تدريس</span></div>
+      <h3>كلية باترجي الطبية</h3>
+      <p>عضو هيئة تدريس ومشرف إكلينيكي، يدرّب الجيل القادم من الأطباء السعوديين.</p>
+      <div class="when">جدة · مستمر</div>
     </div>
     <div class="speak-card fade">
-      <div class="label"><span class="label-dot"></span><span class="label-text">Online</span></div>
-      <h3>Public health education</h3>
-      <p>Nutrition myths, sleep, and habit science explained in plain Arabic and English on Instagram and YouTube.</p>
-      <div class="when">@dr.majedalnabulsi</div>
+      <div class="label"><span class="label-dot"></span><span class="label-text">عبر الإنترنت</span></div>
+      <h3>توعية صحية عامة</h3>
+      <p>خرافات التغذية، النوم، وعلم العادات، بلغة عربية وإنجليزية مبسّطة عبر إنستغرام ويوتيوب.</p>
+      <div class="when" dir="ltr">@dr.majedalnabulsi</div>
     </div>
   </div>
 </section>
 
 <!-- image split -->
 <section class="img-split">
-  <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1600&q=80&auto=format&fit=crop" alt="Yoga at sunset" /></div>
-  <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=80&auto=format&fit=crop" alt="Healthy food spread" /></div>
+  <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1600&q=80&auto=format&fit=crop" alt="يوغا عند الغروب" /></div>
+  <div class="parallax-wrap fade"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=80&auto=format&fit=crop" alt="تشكيلة طعام صحي" /></div>
 </section>
 
 <!-- journal -->
 <section class="journal" id="journal">
   <div class="journal-head">
-    <h2>Insights</h2>
-    <div class="journal-cats"><span>Nutrition</span><span>Sleep</span><span>Habits</span></div>
+    <h2>مقالات</h2>
+    <div class="journal-cats"><span>التغذية</span><span>النوم</span><span>العادات</span></div>
   </div>
   <div class="journal-grid">
     <div class="journal-card fade">
-      <div class="parallax-wrap"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1600&q=80&auto=format&fit=crop" alt="Colourful vegetables" /></div>
-      <div class="cat">Nutrition</div>
-      <h3>Why most diets fail by February — and what actually works</h3>
-      <a class="action-btn" href="https://www.instagram.com/dr.majedalnabulsi/" target="_blank" rel="noopener"><span class="plus">+</span> Read on Instagram</a>
+      <div class="parallax-wrap"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1600&q=80&auto=format&fit=crop" alt="خضروات ملوّنة" /></div>
+      <div class="cat">التغذية</div>
+      <h3>لماذا تفشل معظم الحميات بحلول فبراير — وما الذي ينجح فعلًا</h3>
+      <a class="action-btn" href="https://www.instagram.com/dr.majedalnabulsi/" target="_blank" rel="noopener"><span class="plus">+</span> اقرأ على إنستغرام</a>
     </div>
     <div class="journal-card fade">
-      <div class="parallax-wrap"><img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=1600&q=80&auto=format&fit=crop" alt="Calm bedroom at dusk" /></div>
-      <div class="cat">Sleep</div>
-      <h3>The weight–sleep connection your scale isn't telling you about</h3>
-      <a class="action-btn" href="https://www.instagram.com/dr.majedalnabulsi/" target="_blank" rel="noopener"><span class="plus">+</span> Read on Instagram</a>
+      <div class="parallax-wrap"><img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=1600&q=80&auto=format&fit=crop" alt="غرفة نوم هادئة عند الغسق" /></div>
+      <div class="cat">النوم</div>
+      <h3>العلاقة بين الوزن والنوم التي لا يخبرك بها الميزان</h3>
+      <a class="action-btn" href="https://www.instagram.com/dr.majedalnabulsi/" target="_blank" rel="noopener"><span class="plus">+</span> اقرأ على إنستغرام</a>
+    </div>
+  </div>
+</section>
+
+<!-- visit clinic -->
+<section class="visit" id="visit">
+  <div class="visit-head">
+    <div class="label"><span class="label-dot"></span><span class="label-text">زيارة العيادة</span></div>
+    <h2 class="fade">تعرف على العيادة عن قرب — مكان حقيقي، رعاية حقيقية، وسهلة الوصول.</h2>
+  </div>
+  <div class="visit-grid">
+    <div class="visit-photo fade"><img class="cover" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80&auto=format&fit=crop" alt="داخل العيادة" /></div>
+    <div class="visit-photo fade"><img class="cover" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=80&auto=format&fit=crop" alt="منطقة الاستقبال" /></div>
+    <div class="visit-info fade">
+      <div>
+        <div class="label"><span class="label-dot" style="background:var(--g-100)"></span><span class="label-text">My Clinic</span></div>
+        <div class="addr" style="margin-top:.8rem">جدة، المملكة العربية السعودية</div>
+      </div>
+      <div class="visit-actions">
+        <a href="https://www.google.com/maps/search/?api=1&query=My+Clinic+Jeddah" target="_blank" rel="noopener"><span class="plus">+</span> احصل على الاتجاهات</a>
+        <a href="https://www.google.com/search?q=My+Clinic+Jeddah+Dr+Majed+Alnabulsi+reviews" target="_blank" rel="noopener"><span class="plus">+</span> شاهد تقييمات جوجل</a>
+        <a href="https://wa.me/966500000000?text=مرحباً د. ماجد، أرغب في حجز استشارة" target="_blank" rel="noopener"><span class="plus">+</span> راسل عبر واتساب</a>
+      </div>
     </div>
   </div>
 </section>
@@ -545,38 +610,38 @@ h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em}
 <footer class="footer dark" id="contact">
   <div class="footer-cta">
     <div class="fade">
-      <h2>Ready to make your lifestyle your medicine?</h2>
-      <a class="action-btn" href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener"><span class="plus">+</span> Book a consultation</a>
+      <h2>هل أنت مستعد لتجعل نمط حياتك دواءك؟</h2>
+      <a class="action-btn" href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener"><span class="plus">+</span> احجز استشارة</a>
     </div>
-    <div class="footer-cta-img fade"><img class="cover" src="majed.jpg" alt="Dr. Majed Alnabulsi" style="object-position:center 12%" /></div>
+    <div class="footer-cta-img fade"><img class="cover" src="majed.jpg" alt="د. ماجد النابلسي" style="object-position:center 12%" /></div>
   </div>
-  <div class="footer-big-text">Consultation</div>
+  <div class="footer-big-text">استشارة</div>
   <div class="footer-content">
     <div class="footer-brand">
-      <div class="brand-name">Dr. Majed Alnabulsi</div>
-      <div class="footer-col-title">About</div>
-      <div style="opacity:.85;font-size:.92rem">Internal medicine &amp; lifestyle medicine consultant</div>
-      <div class="footer-col-title">Location</div>
-      <div style="opacity:.85;font-size:.92rem">Jeddah, Saudi Arabia</div>
+      <div class="brand-name">د. ماجد النابلسي</div>
+      <div class="footer-col-title">نبذة</div>
+      <div style="opacity:.85;font-size:.92rem">استشاري الطب الباطني وطب نمط الحياة</div>
+      <div class="footer-col-title">الموقع الجغرافي</div>
+      <div style="opacity:.85;font-size:.92rem">جدة، المملكة العربية السعودية</div>
     </div>
     <div class="footer-col">
-      <div class="footer-col-title">Site</div>
-      <a href="#about">About</a>
-      <a href="#focus">Focus areas</a>
-      <a href="#expertise">Expertise</a>
-      <a href="#publications">Publications</a>
-      <a href="#journal">Insights</a>
+      <div class="footer-col-title">الموقع</div>
+      <a href="#about">نبذة</a>
+      <a href="#focus">مجالات التركيز</a>
+      <a href="#expertise">الخبرات</a>
+      <a href="#publications">الأبحاث</a>
+      <a href="#journal">مقالات</a>
     </div>
     <div class="footer-col">
-      <div class="footer-col-title">Connect</div>
-      <a href="https://www.instagram.com/dr.majedalnabulsi/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@Dr.MajedAlnabulsi" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://sa.linkedin.com/in/majed-alnabulsi-33a319b6" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener">Book at My Clinic</a>
+      <div class="footer-col-title">تواصل معنا</div>
+      <a href="https://www.instagram.com/dr.majedalnabulsi/" target="_blank" rel="noopener">إنستغرام</a>
+      <a href="https://www.youtube.com/@Dr.MajedAlnabulsi" target="_blank" rel="noopener">يوتيوب</a>
+      <a href="https://sa.linkedin.com/in/majed-alnabulsi-33a319b6" target="_blank" rel="noopener">لينكدإن</a>
+      <a href="https://myclinic.com.sa/doctors/dr-majed-alnabulsi" target="_blank" rel="noopener">الحجز عبر My Clinic</a>
     </div>
     <div class="footer-note">
-      <span>© 2026 Dr. Majed Alnabulsi</span>
-      <span>Demo website — Version Two</span>
+      <span>© 2026 د. ماجد النابلسي</span>
+      <span>موقع تجريبي — النسخة الثانية</span>
     </div>
   </div>
 </footer>
